@@ -50,20 +50,22 @@
 		where terms with a negative top are taken as $0$.
 
 	\subsection{Inclusion--exclusion}
-		For finite sets $A_1,\dots,A_m$,
-		\[
-			\left|\bigcup_{i=1}^m A_i\right|
-			=\sum_{i}|A_i|
-			-\sum_{i<j}|A_i\cap A_j|
-			+\sum_{i<j<k}|A_i\cap A_j\cap A_k|
-			-\cdots.
-		\]
-		Equivalently, the number of elements with \emph{none} of the properties $A_i$ is
-		\[
-			N-\sum_i|A_i|+\sum_{i<j}|A_i\cap A_j|-\cdots.
-		\]
-		Taking $A_i$ = ``$i$ is a fixed point'' gives the derangement
-		count above.
+		For finite sets $A_1,\dots,A_m\subseteq U$, with $A_\emptyset=U$ and $A_J=\bigcap_{j\in J}A_j$:
+		$\left|\bigcup_i A_i\right|=\sum_{J\ne\emptyset}(-1)^{|J|-1}|A_J|$, and the number of elements in \emph{none} of the $A_i$ is $\sum_{J}(-1)^{|J|}|A_J|$.
+
+	\subsection{Inversion formulas}
+		Subsets (also with $T\supseteq S$ in both sums):
+		\[ f(S)=\!\sum_{T\subseteq S}\!g(T) \Leftrightarrow g(S)=\!\sum_{T\subseteq S}\!(-1)^{|S|-|T|}f(T) \]
+		Binomial:
+		\begin{align*}
+			f(n)&=\sum_{k\le n}\tbinom nk g(k) \Leftrightarrow g(n)=\sum_{k\le n}(-1)^{n-k}\tbinom nk f(k) \\
+			f(n)&=\sum_{k\ge n}\tbinom kn g(k) \Leftrightarrow g(n)=\sum_{k\ge n}(-1)^{k-n}\tbinom kn f(k)
+		\end{align*}
+		Min-max, sums over $\emptyset\ne T\subseteq S$ (also with $\min\leftrightarrow\max$, and in expectation: $E[\max S]=\sum(-1)^{|T|-1}E[\min T]$):
+		\begin{align*}
+			\max(S)&=\textstyle\sum_T(-1)^{|T|-1}\min(T) \\
+			k\text{th}\max(S)&=\textstyle\sum_T(-1)^{|T|-k}\tbinom{|T|-1}{k-1}\min(T)
+		\end{align*}
 
 	\subsection{Binomials}
 		\kactlimport{multinomial.h}
