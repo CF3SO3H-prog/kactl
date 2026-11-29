@@ -10,7 +10,6 @@
 void add(int i);   // e.g. count distinct: if (!cnt[a[i]]++) d++;
 void del(int i);   // e.g. count distinct: if (!--cnt[a[i]]) d--;
 ll get();          // e.g. count distinct: return d;
-
 struct Q { int l, r, id; };
 vector<ll> mo(vector<Q> q, int n) {
 	int B = max(1, (int)(n / max(1.0, sqrt((double)sz(q)))));

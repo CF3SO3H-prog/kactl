@@ -17,7 +17,6 @@
 void add(int ind, int end); // add vertex ind (end = 0 or 1)
 void del(int ind, int end); // remove vertex ind
 int calc(); // compute current answer
-
 vi moTree(vector<array<int, 2>> Q, vector<vi>& ed, int root=0){
 	int N = sz(ed), pos[2] = {}, blk = 350; // ~N/sqrt(Q)
 	vi s(sz(Q)), res = s, I(N), L(N), R(N), in(N), par(N);

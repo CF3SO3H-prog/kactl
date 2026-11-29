@@ -15,11 +15,9 @@ struct Ledger { // add() must change state only through lg.set()
 			*log.back().first = log.back().second, log.pop_back();
 	}
 } lg;
-
 void add(int i, int dir); // dir: 1 = right end, 0 = left end
 void reset();              // reset all data structures of window
 ll get();                  // e.g. count distinct: return d;
-
 struct QR { int l, r, id; };
 vector<ll> moRB(vector<QR> q, int n) {
 	int B = max(1, (int)sqrt((double)n));
