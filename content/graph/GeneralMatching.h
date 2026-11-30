@@ -16,7 +16,7 @@ vector<pii> generalMatching(int N, vector<pii>& ed) {
 	vector<vector<ll>> mat(N, vector<ll>(N)), A;
 	mt19937 rng(time(0));
 	for (pii pa : ed) {
-		int a = pa.first, b = pa.second, r = rng() % mod;
+		int a = pa.first, b = pa.second, r = int(rng() % mod);
 		mat[a][b] = r, mat[b][a] = (mod - r) % mod;
 	}
 	int r = matInv(A = mat), M = 2*N - r, fi, fj;
@@ -26,7 +26,7 @@ vector<pii> generalMatching(int N, vector<pii>& ed) {
 		rep(i,0,N) {
 			mat[i].resize(M);
 			rep(j,N,M) {
-				int r = rng() % mod;
+				int r = int(rng() % mod);
 				mat[i][j] = r, mat[j][i] = (mod - r) % mod;
 			}
 		}
