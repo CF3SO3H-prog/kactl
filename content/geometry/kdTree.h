@@ -9,8 +9,7 @@
 
 #include "Point.h"
 
-typedef long long T;
-typedef Point<T> P;
+typedef long long T; typedef Point<T> P;
 const T INF = numeric_limits<T>::max();
 bool on_x(P a, P b) { return a.x < b.x; }
 bool on_y(P a, P b) { return a.y < b.y; }

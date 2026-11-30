@@ -1,0 +1,27 @@
+{\large Python}
+
+{\footnotesize\setlength{\parskip}{0pt}
+\newcommand{\py}[2]{\par\noindent\hangindent=2.3cm\hangafter=1\makebox[2.3cm][l]{#1}#2}
+$\sim$50$\times$ slower than C++. PyPy: fast loops, slow recursion.
+Imports: \texttt{sys}, \texttt{math}, \texttt{heapq}, \texttt{bisect}, \texttt{collections}, \texttt{functools}.
+\par\vspace{2pt}\hrule\vspace{2pt}
+\py{Fast input}{\texttt{input = sys.stdin.readline} (keeps \texttt{\textbackslash n})}
+\py{Read ints}{\texttt{a = list(map(int, input().split()))}}
+\py{Print}{\texttt{print(*a)}, \texttt{print(*a, sep="\textbackslash n")}}
+\py{Integers}{never overflow; \texttt{//} and \texttt{\%} round down: \texttt{-7//2 == -4}}
+\py{Mod pow, inverse}{\texttt{pow(b, e, m)}, \texttt{pow(b, -1, m)}}
+\py{2D array}{\texttt{[[0]*m for \_ in range(n)]}, never \texttt{[[0]*m]*n}}
+\py{Sort}{\texttt{a.sort(key=lambda t: -t[1])} returns \texttt{None}}
+\py{Comparator}{\texttt{a.sort(key=cmp\_to\_key(f))}, \texttt{f(x, y) < 0}: x first}
+\py{priority\_queue}{\texttt{heappush(h, x)}, \texttt{heappop(h)}: min-heap, $O(\log n)$}
+\py{lower\_bound}{\texttt{bisect.bisect\_left(a, x)}: index, $O(\log n)$}
+\py{deque}{\texttt{append}, \texttt{popleft}: $O(1)$; \texttt{list.pop(0)} is $O(n)$}
+\py{unordered map}{\texttt{dict}, \texttt{set}, \texttt{defaultdict(int)}, \texttt{Counter}: $O(1)$}
+\py{std::set}{none; \texttt{x in list} is $O(n)$}
+\py{String}{\texttt{s[::-1]}, \texttt{ord}, \texttt{chr}; to edit: \texttt{list(s)}, \texttt{"".join(l)}}
+\py{itertools}{\texttt{permutations}, \texttt{combinations}, \texttt{product}, \texttt{accumulate}}
+\py{Bits, INF}{\texttt{bin(x)[2:]}, \texttt{x.bit\_length()}, \texttt{float('inf')}}
+\py{Exact, output}{\texttt{fractions.Fraction(1, 3)}; \texttt{print(f"\{x:.9f\}")}}
+\py{Memoization}{\texttt{@functools.lru\_cache(None)} above the \texttt{def}}
+\py{Deep recursion}{\texttt{sys.setrecursionlimit} is not enough: use a stack}
+\par}

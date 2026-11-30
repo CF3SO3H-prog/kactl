@@ -25,8 +25,7 @@ struct AhoCorasick {
 		int back, next[alpha], start = -1, end = -1, nmatches = 0;
 		Node(int v) { memset(next, v, sizeof(next)); }
 	};
-	vector<Node> N;
-	vi backp;
+	vector<Node> N; vi backp;
 	void insert(string& s, int j) {
 		assert(!s.empty());
 		int n = 0;
@@ -71,8 +70,7 @@ struct AhoCorasick {
 		return res;
 	}
 	vector<vi> findAll(vector<string>& pat, string word) {
-		vi r = find(word);
-		vector<vi> res(sz(word));
+		vi r = find(word); vector<vi> res(sz(word));
 		rep(i,0,sz(word)) {
 			int ind = r[i];
 			while (ind != -1) {

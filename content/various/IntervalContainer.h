@@ -24,8 +24,7 @@ set<pii>::iterator addInterval(set<pii>& is, int L, int R) {
 }
 void removeInterval(set<pii>& is, int L, int R) {
 	if (L == R) return;
-	auto it = addInterval(is, L, R);
-	auto r2 = it->second;
+	auto it = addInterval(is, L, R); auto r2 = it->second;
 	if (it->first == L) is.erase(it);
 	else (int&)it->second = L;
 	if (R != r2) is.emplace(R, r2);

@@ -67,6 +67,53 @@ def find_start_comment(source, start=None):
 
     return first
 
+SCOPE_TAGS = None  # None = all C++ files; else a set of captions
+
+def strip_line_comment(line):
+    i = line.find('//')
+    line = line if i == -1 else line[:i]
+    while '/*' in line and '*/' in line:
+        a = line.find('/*'); b = line.find('*/', a)
+        if b == -1: break
+        line = line[:a] + line[b+2:]
+    return ''.join(line.split())
+
+def scope_hashes(code):
+    p = subprocess.Popen(['sh', 'content/contest/hash.sh', '/dev/stdin', 's'], stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding="utf-8")
+    res, _ = p.communicate(code)
+    return [l.rsplit(' ', 1) for l in res.split('\n') if l.strip()]
+
+def place_tags(lines, idx, tags):
+    """Put tags on lines[idx...] in order; returns number placed."""
+    k = 0
+    for i in idx:
+        if k < len(tags) and strip_line_comment(lines[i]) == tags[k][0]:
+            lines[i] += '(*@\\scopetag{%s}@*)' % tags[k][1]; k += 1
+    return k
+
+def add_scope_tags(source):
+    """Append the "hash.sh <file> s" tag of each scope-closing line (gray, at the
+    right). Code inside multi-line /* */ comments (alternative versions)
+    is tagged on its own. Returns (source, warning)."""
+    lines = source.split('\n')
+    code, blocks, start = [], [], None
+    for i, line in enumerate(lines):
+        if start is None:
+            a = line.find('/*')
+            if a != -1 and line.find('*/', a) == -1: start = i
+            else: code.append(i)
+        elif '*/' in line:
+            blocks.append(range(start + 1, i)); start = None
+    tags = scope_hashes(source)
+    if place_tags(lines, code, tags) < len(tags):
+        return source, "could not place scope tags"
+    for b in blocks:
+        btags = scope_hashes('\n'.join(lines[i] for i in b))
+        if place_tags(lines, b, btags) < len(btags):
+            return source, "could not place scope tags in comment"
+    return '\n'.join(lines), ''
+
 def processwithcomments(caption, instream, outstream, listingslang):
     knowncommands = ['Author', 'Date', 'Description', 'Source', 'Time', 'Memory', 'License', 'Status', 'Usage', 'Details']
     requiredcommands = ['Author', 'Description']
@@ -153,6 +200,11 @@ def processwithcomments(caption, instream, outstream, listingslang):
         hsh = hsh + ', '
     else:
         hsh = ''
+    escopt = ''
+    if listingslang == 'C++' and (SCOPE_TAGS is None or caption in SCOPE_TAGS):
+        tagged, w = add_scope_tags(nsource)
+        if w: warning = (warning + " " + w).strip()
+        else: nsource, escopt = tagged, ', escapeinside={(*@}{@*)}'
     # Produce output
     out = []
     if warning:
@@ -174,7 +226,7 @@ def processwithcomments(caption, instream, outstream, listingslang):
         if nsource:
             out.append(r"\rightcaption{%s%d lines}" % (hsh, len(nsource.split("\n"))))
         langstr = ", language="+listingslang
-        out.append(r"\begin{lstlisting}[caption={%s}%s]" % (pathescape(caption), langstr))
+        out.append(r"\begin{lstlisting}[caption={%s}%s%s]" % (pathescape(caption), langstr, escopt))
         out.append(nsource)
         out.append(r"\end{lstlisting}")
 

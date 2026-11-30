@@ -7,8 +7,7 @@
 #pragma once
 
 struct Ledger { // add() must change state only through lg.set()
-	vector<pair<ll*, ll>> log;
-	bool on = 0;
+	vector<pair<ll*, ll>> log; bool on = 0;
 	void set(ll& x, ll v) { if (on) log.push_back({&x, x}); x = v; }
 	void undo(int mark = 0) {
 		while (sz(log) > mark)

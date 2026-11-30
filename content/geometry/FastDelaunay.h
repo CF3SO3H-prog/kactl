@@ -16,8 +16,7 @@
 
 #include "Point.h"
 
-typedef Point<ll> P;
-typedef struct Quad* Q;
+typedef Point<ll> P; typedef struct Quad* Q;
 typedef __int128_t lll; // (can be ll if coords are < 2e4)
 P arb(LLONG_MAX,LLONG_MAX); // not equal to any other point
 struct Quad {
@@ -59,8 +58,7 @@ pair<Q,Q> rec(const vector<P>& s) {
 	}
 #define H(e) e->F(), e->p
 #define valid(e) (e->F().cross(H(base)) > 0)
-	Q A, B, ra, rb;
-	int half = sz(s) / 2;
+	Q A, B, ra, rb; int half = sz(s) / 2;
 	tie(ra, A) = rec({all(s) - half});
 	tie(B, rb) = rec({sz(s) - half + all(s)});
 	while ((B->p.cross(H(A)) < 0 && (A = A->next())) ||

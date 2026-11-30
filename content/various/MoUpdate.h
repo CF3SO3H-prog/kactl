@@ -23,8 +23,7 @@ vector<ll> mo3D(vector<Q3> q, vi& a) {
 		return (x.r / B) & 1 ? x.t > y.t : x.t < y.t; });
 	vector<ll> ans(sz(q)); int l = 0, r = -1, t = 0;
 	auto doUpd = [&](int i) {
-		Upd& o = ops[i];
-		bool in = l <= o.p && o.p <= r;
+		Upd& o = ops[i]; bool in = l <= o.p && o.p <= r;
 		if (in) del(o.p);
 		swap(a[o.p], o.x);
 		if (in) add(o.p);

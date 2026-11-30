@@ -16,8 +16,7 @@ struct DP { // Modify at will:
 	void store(int ind, int k, ll v) { res[ind] = pii(k, v); }
 	void rec(int L, int R, int LO, int HI) {
 		if (L >= R) return;
-		int mid = (L + R) >> 1;
-		pair<ll, int> best(LLONG_MAX, LO);
+		int mid = (L + R) >> 1; pair<ll, int> best(LLONG_MAX, LO);
 		rep(k, max(LO,lo(mid)), min(HI,hi(mid)))
 			best = min(best, make_pair(f(mid, k), k));
 		store(mid, best.second, best.first);

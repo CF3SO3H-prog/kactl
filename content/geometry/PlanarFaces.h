@@ -26,8 +26,7 @@ typedef Point<ll> P;
 struct PlanarFaces {
 	vi face, nxt, to; vector<ll> area2;
 	PlanarFaces(const vector<P>& p, const vector<pii>& ed) {
-		int m = 2 * sz(ed);
-		vector<vi> out(sz(p)); vi pos(m);
+		int m = 2 * sz(ed); vector<vi> out(sz(p)); vi pos(m);
 		to = nxt = face = vi(m, -1);
 		rep(e,0,m) {
 			auto [a, b] = ed[e/2]; if (e & 1) swap(a, b);
