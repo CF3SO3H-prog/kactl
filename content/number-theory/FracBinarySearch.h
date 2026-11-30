@@ -12,9 +12,7 @@
  */
 
 struct Frac { ll p, q; };
-
-template<class F>
-Frac fracBS(F f, ll N) {
+template<class F> Frac fracBS(F f, ll N) {
 	bool dir = 1, A = 1, B = 1;
 	Frac lo{0, 1}, hi{1, 1}; // Set hi to 1/0 to search (0, N]
 	if (f(lo)) return lo;

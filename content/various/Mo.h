@@ -16,8 +16,7 @@ vector<ll> mo(vector<Q> q, int n) {
 	sort(all(q), [&](Q a, Q b) {
 		if (a.l / B != b.l / B) return a.l < b.l;
 		return (a.l / B) & 1 ? a.r > b.r : a.r < b.r; });
-	vector<ll> ans(sz(q));
-	int l = 0, r = -1;
+	vector<ll> ans(sz(q)); int l = 0, r = -1;
 	for (Q& x : q) {
 		while (r < x.r) add(++r);
 		while (l > x.l) add(--l);

@@ -32,7 +32,6 @@ vi rref(Mat& A) {
 	}
 	return piv;
 }
-
 int solveLinearMod(Mat A, const vector<ll>& b, vector<ll>& x) {
 	int m = sz(x);
 	rep(i,0,sz(A)) A[i].push_back(b[i]);
@@ -42,7 +41,6 @@ int solveLinearMod(Mat A, const vector<ll>& b, vector<ll>& x) {
 	rep(t,0,sz(piv)) x[piv[t]] = A[t][m];
 	return sz(piv);
 }
-
 Mat nullspace(Mat A) {
 	int m = sz(A[0]);
 	vi piv = rref(A);

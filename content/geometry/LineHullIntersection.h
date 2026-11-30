@@ -34,10 +34,8 @@ template <class P> int extrVertex(vector<P>& poly, P dir) {
 	}
 	return lo;
 }
-
 #define cmpL(i) sgn(a.cross(poly[i], b))
-template <class P>
-array<int, 2> lineHull(P a, P b, vector<P>& poly) {
+template <class P> array<int, 2> lineHull(P a, P b, vector<P>& poly) {
 	int endA = extrVertex(poly, (a - b).perp());
 	int endB = extrVertex(poly, (b - a).perp());
 	if (cmpL(endA) < 0 || cmpL(endB) > 0)

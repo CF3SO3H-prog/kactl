@@ -12,10 +12,8 @@
 typedef long long T;
 typedef Point<T> P;
 const T INF = numeric_limits<T>::max();
-
 bool on_x(P a, P b) { return a.x < b.x; }
 bool on_y(P a, P b) { return a.y < b.y; }
-
 struct Node {
 	P pt; // if this is a leaf, the single point in it
 	T x0 = INF, x1 = -INF, y0 = INF, y1 = -INF; // bounds
@@ -41,7 +39,6 @@ struct Node {
 		}
 	}
 };
-
 struct KDTree {
 	Node* root;
 	KDTree(const vector<P>& vp) : root(new Node({all(vp)})) {}

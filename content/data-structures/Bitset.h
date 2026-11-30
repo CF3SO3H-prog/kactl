@@ -8,7 +8,6 @@
 #pragma once
 
 typedef unsigned long long ull;
-
 struct bit {
 	static const int L = 782;
 	ull t[L] = {};

@@ -10,7 +10,6 @@
 
 vector<vector<pii>> adj; // adj[u] = list of {v, edge id}
 vi num, comp, stk; vector<vi> comps; int T;
-
 int dfsEbcc(int u, int pe) {
 	int low = num[u] = ++T;
 	stk.push_back(u);

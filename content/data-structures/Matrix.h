@@ -4,9 +4,9 @@
  * License: CC0
  * Source: My head
  * Description: Basic operations on square matrices.
- * Usage: Matrix<int, 3> A;
+ * Usage: Matrix<Mod, 3> A; // Mod from ModularArithmetic.h
  *  A.d = {{{{1,2,3}}, {{4,5,6}}, {{7,8,9}}}};
- *  array<int, 3> vec = {1,2,3};
+ *  array<Mod, 3> vec = {1,2,3};
  *  vec = (A^N) * vec;
  * Status: tested
  */

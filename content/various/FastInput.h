@@ -11,8 +11,7 @@
 #pragma once
 
 inline char gc() { // like getchar()
-	static char buf[1 << 16];
-	static size_t bc, be;
+	static char buf[1 << 16]; static size_t bc, be;
 	if (bc >= be) {
 		buf[0] = 0, bc = 0;
 		be = fread(buf, 1, sizeof(buf), stdin);

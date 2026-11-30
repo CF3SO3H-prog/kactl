@@ -11,7 +11,6 @@
 #pragma once
 
 typedef bitset<1000> bs;
-
 int solveLinear(vector<bs>& A, vi& b, bs& x, int m) {
 	int n = sz(A), rank = 0, br;
 	assert(m <= sz(x));

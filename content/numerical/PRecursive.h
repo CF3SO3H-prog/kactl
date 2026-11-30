@@ -28,7 +28,6 @@ Mat findPRec(const vector<ll>& a, int k, int d) {
 	rep(j,0,k+1) P[j].assign(N[0].begin() + j*w, N[0].begin() + (j+1)*w);
 	return P;
 }
-
 ll nextTerm(const Mat& P, const vector<ll>& a, int i) {
 	ll s = 0, q = 0;
 	rep(j,0,sz(P)) {
@@ -38,7 +37,6 @@ ll nextTerm(const Mat& P, const vector<ll>& a, int i) {
 	}
 	return q ? (mod - s) * modpow(q, mod-2) % mod : -1;
 }
-
 Mat guessPRec(const vector<ll>& a, int D) {
 	int n = sz(a) - 5; // last 5 terms are held out for checking
 	rep(m,1,n) rep(k,0,m) {

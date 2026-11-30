@@ -21,8 +21,7 @@ ll get();                  // e.g. count distinct: return d;
 struct QR { int l, r, id; };
 vector<ll> moRB(vector<QR> q, int n) {
 	int B = max(1, (int)sqrt((double)n));
-	vector<ll> ans(sz(q));
-	vector<QR> big;
+	vector<ll> ans(sz(q)); vector<QR> big;
 	for (QR& x : q) {
 		int e = min(n, x.l / B * B + B);
 		if (x.r >= e) { big.push_back(x); continue; }

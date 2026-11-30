@@ -22,8 +22,7 @@ vi moTree(vector<array<int, 2>> Q, vector<vi>& ed, int root=0){
 	vi s(sz(Q)), res = s, I(N), L(N), R(N), in(N), par(N);
 	add(0, 0), in[0] = 1;
 	auto dfs = [&](int x, int p, int dep, auto& f) -> void {
-		par[x] = p;
-		L[x] = N;
+		par[x] = p; L[x] = N;
 		if (dep) I[x] = N++;
 		for (int y : ed[x]) if (y != p) f(y, x, !dep, f);
 		if (!dep) I[x] = N++;

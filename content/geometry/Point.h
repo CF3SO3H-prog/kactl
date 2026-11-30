@@ -10,8 +10,7 @@
 #pragma once
 
 template <class T> int sgn(T x) { return (x > 0) - (x < 0); }
-template<class T>
-struct Point {
+template<class T> struct Point {
 	typedef Point P;
 	T x, y;
 	explicit Point(T x=0, T y=0) : x(x), y(y) {}

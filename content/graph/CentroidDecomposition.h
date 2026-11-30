@@ -9,7 +9,6 @@
 
 vector<vi> adj;
 vi sub; vector<bool> used;
-
 int calc(int x, int p) {
 	sub[x] = 1;
 	for (int i : adj[x])

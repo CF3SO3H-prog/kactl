@@ -18,7 +18,6 @@ struct Node {
 	Node(int val) : val(val), y(rand()) {}
 	void recalc();
 };
-
 int cnt(Node* n) { return n ? n->c : 0; }
 void Node::recalc() { c = cnt(l) + cnt(r) + 1; }
 void push(Node* n) {
@@ -27,11 +26,9 @@ void push(Node* n) {
 	if (n->l) n->l->flip ^= 1;
 	if (n->r) n->r->flip ^= 1;
 }
-
 template<class F> void each(Node* n, F f) {
 	if (n) { push(n); each(n->l, f); f(n->val); each(n->r, f); }
 }
-
 pair<Node*, Node*> split(Node* n, int k) {
 	if (!n) return {};
 	push(n);
@@ -47,7 +44,6 @@ pair<Node*, Node*> split(Node* n, int k) {
 		return {n, R};
 	}
 }
-
 Node* merge(Node* l, Node* r) {
 	if (!l) return r;
 	if (!r) return l;
@@ -60,12 +56,10 @@ Node* merge(Node* l, Node* r) {
 		return r->recalc(), r;
 	}
 }
-
 Node* ins(Node* t, Node* n, int pos) {
 	auto [l,r] = split(t, pos);
 	return merge(merge(l, n), r);
 }
-
 // Example application: move the range [l, r) to index k
 void move(Node*& t, int l, int r, int k) {
 	Node *a, *b, *c;
@@ -73,7 +67,6 @@ void move(Node*& t, int l, int r, int k) {
 	if (k <= l) t = merge(ins(a, b, k), c);
 	else t = merge(a, ins(c, b, k - r));
 }
-
 // Example application: reverse the range [l, r)
 void reverse(Node*& t, int l, int r) {
 	Node *a, *b, *c;

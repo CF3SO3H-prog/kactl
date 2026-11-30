@@ -13,7 +13,6 @@
 // __gnu_pbds::tree<T, __gnu_pbds::null_type, less<T>,
 //  __gnu_pbds::rb_tree_tag,
 //  __gnu_pbds::tree_order_statistics_node_update> s;
-
 template<int N> struct OrderedSet {
 	int s[N + 1] = {}, num = 0;
 	bitset<N> in;

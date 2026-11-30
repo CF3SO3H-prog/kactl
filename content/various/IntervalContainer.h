@@ -17,8 +17,7 @@ set<pii>::iterator addInterval(set<pii>& is, int L, int R) {
 		before = it = is.erase(it);
 	}
 	if (it != is.begin() && (--it)->second >= L) {
-		L = min(L, it->first);
-		R = max(R, it->second);
+		L = min(L, it->first); R = max(R, it->second);
 		is.erase(it);
 	}
 	return is.insert(before, {L,R});

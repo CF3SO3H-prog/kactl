@@ -21,8 +21,7 @@ vector<ll> mo3D(vector<Q3> q, vi& a) {
 		if (x.l / B != y.l / B) return x.l < y.l;
 		if (x.r / B != y.r / B) return (x.l / B) & 1 ? x.r > y.r : x.r < y.r;
 		return (x.r / B) & 1 ? x.t > y.t : x.t < y.t; });
-	vector<ll> ans(sz(q));
-	int l = 0, r = -1, t = 0;
+	vector<ll> ans(sz(q)); int l = 0, r = -1, t = 0;
 	auto doUpd = [&](int i) {
 		Upd& o = ops[i];
 		bool in = l <= o.p && o.p <= r;

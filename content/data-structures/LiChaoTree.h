@@ -13,7 +13,6 @@ struct Line {
 	ll a = 0, b = INF;
 	ll operator()(ll x) const { return a * x + b; }
 };
-
 struct LiChao {
 	int n; vector<Line> t;
 	LiChao(int n) : n(n), t(4 * n) {}

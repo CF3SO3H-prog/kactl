@@ -19,8 +19,7 @@ template<class F> ll knuth(int n, F C) {
 	vector<vi> opt(n + 1, vi(n + 1));
 	rep(i,0,n) opt[i][i+1] = i;
 	for (int len = 2; len <= n; len++) rep(i,0,n-len+1) {
-		int j = i + len;
-		dp[i][j] = LLONG_MAX;
+		int j = i + len; dp[i][j] = LLONG_MAX;
 		rep(k, max(i+1, opt[i][j-1]), min(j-1, opt[i+1][j]) + 1) {
 			ll v = dp[i][k] + dp[k][j] + C(i, j);
 			if (v < dp[i][j]) dp[i][j] = v, opt[i][j] = k;
