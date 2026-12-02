@@ -14,3 +14,4 @@ kactl.pdf
 test-session.pdf
 make_output.txt
 *.bak
+__pycache__/

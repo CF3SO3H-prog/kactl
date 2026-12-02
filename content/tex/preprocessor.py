@@ -79,7 +79,7 @@ def strip_line_comment(line):
     return ''.join(line.split())
 
 def scope_hashes(code):
-    p = subprocess.Popen(['sh', 'content/contest/hash.sh', '/dev/stdin', 's'], stdin=subprocess.PIPE,
+    p = subprocess.Popen(['sh', 'content/contest/hash.sh', '-', 's'], stdin=subprocess.PIPE,
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding="utf-8")
     res, _ = p.communicate(code)
     return [l.rsplit(' ', 1) for l in res.split('\n') if l.strip()]
