@@ -28,10 +28,7 @@ struct Node {
 			y0 = min(y0, p.y); y1 = max(y1, p.y);
 		}
 		if (vp.size() > 1) {
-			// split on x if width >= height (not ideal...)
 			sort(all(vp), x1 - x0 >= y1 - y0 ? on_x : on_y);
-			// divide by taking half the array for each child (not
-			// best performance with many duplicates in the middle)
 			int half = sz(vp)/2;
 			first = new Node({vp.begin(), vp.begin() + half});
 			second = new Node({vp.begin() + half, vp.end()});
@@ -50,15 +47,11 @@ struct KDTree {
 		Node *f = node->first, *s = node->second;
 		T bfirst = f->distance(p), bsec = s->distance(p);
 		if (bfirst > bsec) swap(bsec, bfirst), swap(f, s);
-		// search closest side first, other side if needed
 		auto best = search(f, p);
 		if (bsec < best.first)
 			best = min(best, search(s, p));
 		return best;
 	}
-	// find nearest point to a point, and its squared distance
-	// (requires an arbitrary operator< for Point)
-	pair<T, P> nearest(P p) {
-		return search(root, p);
-	}
+	// nearest point and its squared distance; needs P::operator<
+	pair<T, P> nearest(P p) { return search(root, p); }
 };

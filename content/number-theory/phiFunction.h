@@ -13,14 +13,25 @@
  * \textbf{Euler's thm}: $a,n$ coprime $\Rightarrow a^{\phi(n)} \equiv 1 \pmod{n}$.
  *
  * \textbf{Fermat's little thm}: $p$ prime $\Rightarrow a^{p-1} \equiv 1 \pmod{p}$ $\forall a$.
- * Status: Tested
+ *
+ * Linear (Euler) sieve below gives lp (least prime factor), $\phi$, $\mu$ in $O(N)$.
+ * Other multiplicative $f$: also store $e$ = lp-power of $i$; then
+ * $f(ip) = f(i/e)f(ep)$ if $p = $ lp$[i]$, else $f(i)f(p)$.
+ * Status: stress-tested
  */
 #pragma once
 
 const int LIM = 5000000;
-int phi[LIM];
-void calculatePhi() {
-	rep(i,0,LIM) phi[i] = i&1 ? i : i/2;
-	for (int i = 3; i < LIM; i += 2) if(phi[i] == i)
-		for (int j = i; j < LIM; j += i) phi[j] -= phi[j] / i;
+int lp[LIM], phi[LIM], mu[LIM]; vi pr;
+void sieve() {
+	phi[1] = mu[1] = 1;
+	rep(i,2,LIM) {
+		if (!lp[i]) lp[i] = i, pr.push_back(i), phi[i] = i - 1, mu[i] = -1;
+		for (int p : pr) {
+			if (p > lp[i] || p > (LIM - 1) / i) break;
+			lp[i * p] = p;
+			phi[i * p] = phi[i] * (p == lp[i] ? p : p - 1);
+			mu[i * p] = p == lp[i] ? 0 : -mu[i];
+		}
+	}
 }

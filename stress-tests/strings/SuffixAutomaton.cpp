@@ -22,6 +22,7 @@ int main() {
 			int v = 0;
 			for (char ch : w) { v = t[v].nx[ch - 'a']; assert(v); }
 			assert(t[v].cnt == c);
+			assert(t[v].first == int(s.find(w) + sz(w)) - 1);
 			assert(t[t[v].link].len < sz(w) && sz(w) <= t[v].len);
 		}
 		// non-substrings are rejected

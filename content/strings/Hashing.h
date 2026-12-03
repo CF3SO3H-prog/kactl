@@ -4,16 +4,12 @@
  * License: CC0
  * Source: own work
  * Description: Arithmetic mod $2^{64}-1$ for polynomial hashing: $h_{i+1} = h_i C + s_i$,
- *  hash of $[a,b)$ is $h_b - h_a C^{b-a}$.
+ *  hash of $[a,b)$ is $h_b - h_a C^{b-a}$. Survives anti-hash tests (Thue--Morse);
+ *  use \texttt{typedef ull H;} instead if tests are random.
  * Status: stress-tested
  */
 #pragma once
 
-// Arithmetic mod 2^64-1. 2x slower than mod 2^64 and more
-// code, but works on evil test data (e.g. Thue-Morse, where
-// ABBA... and BAAB... of length 2^10 hash the same mod 2^64).
-// "typedef ull H;" instead if you think test data is random,
-// or work mod 10^9+7 if the Birthday paradox is not a problem.
 typedef uint64_t ull;
 struct H {
 	ull x; H(ull x=0) : x(x) {}

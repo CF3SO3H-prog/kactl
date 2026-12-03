@@ -24,19 +24,14 @@ template<class T> struct Point3D {
 	P operator/(T d) const { return P(x/d, y/d, z/d); }
 	T dot(P p) const { return x*p.x + y*p.y + z*p.z; }
 	P cross(P p) const {
-		return P(y*p.z - z*p.y, z*p.x - x*p.z, x*p.y - y*p.x);
-	}
+		return P(y*p.z - z*p.y, z*p.x - x*p.z, x*p.y - y*p.x); }
 	T dist2() const { return x*x + y*y + z*z; }
 	double dist() const { return sqrt((double)dist2()); }
-	//Azimuthal angle (longitude) to x-axis in interval [-pi, pi]
-	double phi() const { return atan2(y, x); } 
-	//Zenith angle (latitude) to the z-axis in interval [0, pi]
-	double theta() const { return atan2(sqrt(x*x+y*y),z); }
+	double phi() const { return atan2(y, x); } // azimuth, [-pi, pi]
+	double theta() const { return atan2(sqrt(x*x+y*y),z); } // [0, pi]
 	P unit() const { return *this/(T)dist(); } //makes dist()=1
-	//returns unit vector normal to *this and p
-	P normal(P p) const { return cross(p).unit(); }
-	//returns point rotated 'angle' radians ccw around axis
-	P rotate(double angle, P axis) const {
+	P normal(P p) const { return cross(p).unit(); } // unit normal
+	P rotate(double angle, P axis) const { // ccw around axis
 		double s = sin(angle), c = cos(angle); P u = axis.unit();
 		return u*dot(u)*(1-c) + (*this)*c - cross(u)*s;
 	}
