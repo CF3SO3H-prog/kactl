@@ -25,14 +25,6 @@
 		\item \verb@#pragma GCC optimize("trapv")@ aborts on signed integer overflow.
 	\end{itemize}
 
-\section{Dynamic programming}
-	\kactlimport{MongeDP.h}
-	\kactlimport{DivideAndConquerDP.h}
-	\kactlimport{LIS.h}
-	\kactlimport{KnuthDP.h}
-	\textbf{Aliens trick:} for exactly $k$ items with cost $f(k)$ convex, find the smallest integer
-	$\lambda$ where $\min_j f(j) + \lambda j$ (ties: fewest items $j$) has $j \le k$; $f(k) = \min - \lambda k$.
-
 \section{Optimization tricks}
 	\verb@__builtin_ia32_ldmxcsr(40896);@ disables denormals (which make floats 20x slower near their minimum value).
 	\subsection{Bit hacks}
@@ -50,3 +42,11 @@
 	% \kactlimport{BumpAllocatorSTL.h}
 	% \kactlimport{Unrolling.h}
 	% \kactlimport{SIMD.h}
+
+\section{Dynamic programming}
+	\kactlimport{MongeDP.h}
+	\kactlimport{DivideAndConquerDP.h}
+	\kactlimport{LIS.h}
+	\kactlimport{KnuthDP.h}
+	\textbf{Aliens trick:} for exactly $k$ items with cost $f(k)$ convex, find the smallest integer
+	$\lambda$ where $\min_j f(j) + \lambda j$ (ties: fewest items $j$) has $j \le k$; $f(k) = \min - \lambda k$.
