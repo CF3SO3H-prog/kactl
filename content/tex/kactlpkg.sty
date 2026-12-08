@@ -80,7 +80,8 @@
 \pagestyle{fancy}
 \renewcommand{\headrulewidth}{0pt}
 \headheight 25pt
-\lhead{\@unishort\ifnum\value{page}=1 \ifx\@school\@empty\else\ -- \@school\fi\fi} % school on page 1 only
+\def\kactl@lhead{\@school\ifnum\value{page}=1 \ -- \@unishort\fi}
+\lhead{\kactl@lhead} % school on every page, + team name on page 1
 \chead{\gdef\kactl@foot{}\immediate\write18{python3 content/tex/preprocessor.py --print-header "\splitbotmarks\hdrmark|\botmarks\hdrmark" -o \@builddir/header2.tmp}\immediate\input{\@builddir/header2.tmp}}
 % \kactlhdrnames{A,B,...}: names fill the header up to the team name / page
 % number; whatever does not fit goes to the footer (head is typeset first).
@@ -89,7 +90,7 @@
 \def\kactl@fmt#1{\fontsize{10}{10}\selectfont\textbf{#1}}
 \def\kactl@sep{\enspace}
 \newcommand\kactlhdrnames[1]{%
-	\settowidth\kactl@side{\@unishort\quad}%
+	\settowidth\kactl@side{\kactl@lhead\quad}%
 	\def\kactl@head{}\gdef\kactl@foot{}%
 	\@for\kactl@n:=#1\do{%
 		\ifx\kactl@foot\@empty
