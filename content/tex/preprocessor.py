@@ -237,7 +237,12 @@ def processraw(caption, instream, outstream, listingslang = 'raw'):
     try:
         source = instream.read().strip()
         addref(caption, outstream)
-        print(r"\rightcaption{%d lines}" % len(source.split("\n")), file=outstream)
+        hsh = ''
+        if listingslang == 'bash': # hash.sh hashes shell scripts too
+            p = subprocess.Popen(['sh', 'content/contest/hash.sh', '-'], stdin=subprocess.PIPE,
+                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding="utf-8")
+            hsh = p.communicate(source)[0].strip() + ', '
+        print(r"\rightcaption{%s%d lines}" % (hsh, len(source.split("\n"))), file=outstream)
         print(r"\begin{lstlisting}[language=%s,caption={%s}]" % (listingslang, pathescape(caption)), file=outstream)
         print(source, file=outstream)
         print(r"\end{lstlisting}", file=outstream)
